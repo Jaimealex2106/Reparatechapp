@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reparatech.reparatech.LoginController"
+      style="-fx-background-color: #f3f4f6;">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+    </padding>
+
+    <Label text="ReparaTech" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+    <Label text="Inicio de Sesión" style="-fx-font-size: 14px; -fx-text-fill: #6b7280;"/>
+
+    <VBox spacing="10.0">
+        <TextField fx:id="txtUsuario" promptText="Usuario" style="-fx-pref-width: 250px;"/>
+        <PasswordField fx:id="txtPassword" promptText="Contraseña"/>
+    </VBox>
+
+    <Button text="Entrar" onAction="#handleLogin"
+            style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-width: 250px;"/>
+
+    <Label fx:id="lblMensaje" style="-fx-text-fill: red;"/>
+</VBox>

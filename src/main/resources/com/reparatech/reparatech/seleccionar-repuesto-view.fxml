@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" prefWidth="300" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reparatech.reparatech.ModalSeleccionController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <Label text="Seleccione un Repuesto del Inventario:" style="-fx-font-weight: bold;"/>
+    <ListView fx:id="listElementos" prefHeight="200"/>
+    <Button text="Agregar Repuesto" onAction="#confirmarSeleccion" maxWidth="Infinity" style="-fx-background-color: #10b981; -fx-text-fill: white;"/>
+</VBox>

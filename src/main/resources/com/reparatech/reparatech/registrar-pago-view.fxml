@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15" prefWidth="350" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.reparatech.reparatech.RegistrarPagoController"
+      style="-fx-background-color: white; -fx-background-radius: 10;">
+
+    <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+
+    <children>
+        <Label text="Registrar Pago" textFill="#0f172a">
+            <font><Font name="System Bold" size="20.0" /></font>
+        </Label>
+
+        <VBox spacing="5">
+            <Label text="Monto" textFill="#64748b" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="txtMonto" promptText="0.00" style="-fx-padding: 8; -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 5;"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Método de Pago" textFill="#64748b" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="cmbMetodo" maxWidth="Infinity" style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Tipo de Pago" textFill="#64748b" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;"/>
+        </VBox>
+
+        <Separator prefWidth="200.0" />
+
+        <Button text="Registrar Pago" onAction="#registrarPago" maxWidth="Infinity"
+                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </children>
+</VBox>

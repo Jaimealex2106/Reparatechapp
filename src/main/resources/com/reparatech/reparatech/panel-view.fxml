@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: #f8fafc;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reparatech.reparatech.DashboardController">
+   <content>
+      <VBox spacing="25.0" style="-fx-background-color: #f8fafc;">
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
+
+         <VBox spacing="5.0">
+            <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" text="Panel Principal" />
+            <Label style="-fx-text-fill: #64748b;" text="Resumen general del taller" />
+         </VBox>
+
+         <HBox spacing="20.0">
+            <VBox prefWidth="250.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+               <Label style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;" text="RECIBIDOS" />
+               <Label fx:id="lblRecibidos" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="0" />
+               <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;" text="Órdenes pendientes" />
+            </VBox>
+            <VBox prefWidth="250.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+               <Label style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;" text="EN PROCESO" />
+               <Label fx:id="lblEnProceso" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="0" />
+               <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;" text="Reparaciones activas" />
+            </VBox>
+            <VBox prefWidth="250.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+               <Label style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;" text="LISTOS" />
+               <Label fx:id="lblListos" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="0" />
+               <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;" text="Para entregar" />
+            </VBox>
+            <VBox prefWidth="250.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+               <Label style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;" text="INGRESOS" />
+               <Label fx:id="lblIngresos" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="\$0.00" />
+               <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;" text="Total recaudado" />
+            </VBox>
+         </HBox>
+
+         <HBox spacing="25.0">
+            <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-border-color: #e2e8f0; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+               <HBox alignment="CENTER_LEFT">
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 18px;" text="Órdenes Recientes" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <!-- BOTÓN CORREGIDO AQUÍ -->
+                  <Button style="-fx-text-fill: #2563eb; -fx-background-color: transparent; -fx-cursor: hand;" text="Ver todas →" />
+               </HBox>
+               <VBox fx:id="vboxOrdenesRecientes" spacing="10.0" />
+            </VBox>
+
+            <VBox prefWidth="350.0" spacing="25.0">
+               <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-border-color: #e2e8f0; -fx-padding: 20;">
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 16px;" text="⚠️ Alertas" />
+                  <VBox fx:id="vboxAlertas" spacing="10.0" />
+               </VBox>
+
+               <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-border-color: #e2e8f0; -fx-padding: 20;">
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 16px;" text="📈 Actividad" />
+                  <GridPane vgap="10">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints halignment="RIGHT" />
+                     </columnConstraints>
+                     <children>
+                        <Label text="Total órdenes" GridPane.rowIndex="0" />
+                        <Label fx:id="lblActTotal" style="-fx-font-weight: bold;" text="0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Entregadas" GridPane.rowIndex="1" />
+                        <Label fx:id="lblActEntregadas" style="-fx-font-weight: bold;" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Repuestos registrados" GridPane.rowIndex="2" />
+                        <Label fx:id="lblActRepuestos" style="-fx-font-weight: bold;" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                     </children>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                  </GridPane>
+               </VBox>
+            </VBox>
+         </HBox>
+      </VBox>
+   </content>
+</ScrollPane>

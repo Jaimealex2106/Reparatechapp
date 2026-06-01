@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefWidth="350.0" spacing="12.0" style="-fx-background-color: white; -fx-background-radius: 15;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reparatech.reparatech.DetalleEquipoController">
+    <padding>
+        <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+    </padding>
+    <children>
+        <Label text="Detalle del Equipo">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+        </Label>
+
+        <VBox>
+            <Label text="Tipo" textFill="#64748b" />
+            <Label fx:id="lblTipo" text="Laptop" />
+        </VBox>
+
+        <VBox>
+            <Label text="Marca" textFill="#64748b" />
+            <Label fx:id="lblMarca" text="HP" />
+        </VBox>
+
+        <VBox>
+            <Label text="Modelo" textFill="#64748b" />
+            <Label fx:id="lblModelo" text="Pavilion 15" />
+        </VBox>
+
+        <VBox>
+            <Label text="N° Serie" textFill="#64748b" />
+            <Label fx:id="lblSerie" text="HP-2024-X1234" />
+        </VBox>
+
+        <VBox>
+            <Label text="Cliente" textFill="#64748b" />
+            <Label fx:id="lblCliente" text="Carlos Mendoza" />
+        </VBox>
+
+        <VBox>
+            <Label text="Estado al llegar" textFill="#64748b" />
+            <Label fx:id="lblEstado" text="Cargando desde órdenes..." />
+        </VBox>
+
+        <VBox>
+            <Label text="Accesorios" textFill="#64748b" />
+            <Label fx:id="lblAccesorios" text="Cargando desde órdenes..." />
+        </VBox>
+    </children>
+</VBox>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.Circle?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: #f8fafc;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reparatech.reparatech.InventarioController">
+   <children>
+      <VBox spacing="25.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
+         <children>
+
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <VBox HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Inventario" textFill="#0f172a">
+                           <font><Font name="System Bold" size="28.0" /></font>
+                        </Label>
+                        <Label fx:id="lblConteoRepuestos" text="0 repuestos registrados" textFill="#64748b" />
+                     </children>
+                  </VBox>
+                  <Button onAction="#nuevoRepuesto" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="+ Nuevo Repuesto">
+                     <padding><Insets bottom="10.0" left="20.0" right="20.0" top="10.0" /></padding>
+                  </Button>
+               </children>
+            </HBox>
+
+            <HBox spacing="20.0">
+               <children>
+                  <VBox prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0; -fx-border-radius: 12;" HBox.hgrow="ALWAYS">
+                     <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <Label text="TOTAL REPUESTOS" textFill="#64748b"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                 <Label fx:id="lblTotalRepuestos" text="0" textFill="#0f172a"><font><Font name="System Bold" size="24.0" /></font></Label>
+                              </VBox>
+                              <Label style="-fx-background-color: #eff6ff; -fx-padding: 10; -fx-background-radius: 8;" text="📦" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <VBox prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0; -fx-border-radius: 12;" HBox.hgrow="ALWAYS">
+                     <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <Label text="STOCK BAJO" textFill="#64748b"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                 <Label fx:id="lblStockBajo" text="0" textFill="#ef4444"><font><Font name="System Bold" size="24.0" /></font></Label>
+                                 <Label text="Requieren atención" textFill="#ef4444" style="-fx-font-size: 11px;" />
+                              </VBox>
+                              <Label style="-fx-background-color: #fef2f2; -fx-padding: 10; -fx-background-radius: 8;" text="⚠️" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <VBox prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0; -fx-border-radius: 12;" HBox.hgrow="ALWAYS">
+                     <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <Label text="VALOR INVENTARIO" textFill="#64748b"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                 <Label fx:id="lblValorInventario" text="\$0.00" textFill="#0f172a"><font><Font name="System Bold" size="24.0" /></font></Label>
+                              </VBox>
+                              <Label style="-fx-background-color: #f5f3ff; -fx-padding: 10; -fx-background-radius: 8;" text="💰" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <TextField fx:id="txtBuscar" promptText="🔍 Buscar repuesto por nombre o SKU..." style="-fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-color: white;">
+               <padding><Insets bottom="10.0" left="15.0" right="10.0" top="10.0" /></padding>
+            </TextField>
+
+            <TableView fx:id="tablaInventario" VBox.vgrow="ALWAYS" style="-fx-background-radius: 12; -fx-border-color: #e2e8f0; -fx-border-radius: 12; -fx-overflow-x: hidden;">
+               <columns>
+                  <TableColumn fx:id="colNombre" prefWidth="250.0" text="Nombre" />
+                  <TableColumn fx:id="colSKU" prefWidth="120.0" text="SKU" />
+                  <TableColumn fx:id="colCategoria" prefWidth="150.0" text="Categoría" />
+                  <TableColumn fx:id="colStock" prefWidth="120.0" text="Stock" />
+                  <TableColumn fx:id="colCosto" prefWidth="100.0" text="Costo" />
+                  <TableColumn fx:id="colPrecio" prefWidth="100.0" text="Precio" />
+                  <TableColumn fx:id="colUbicacion" prefWidth="150.0" text="Ubicación" />
+                  <TableColumn fx:id="colAcciones" prefWidth="80.0" text="Acciones" />
+               </columns>
+               <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 15;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reparatech.reparatech.NuevaCompraController">
+    <padding><Insets bottom="25.0" left="25.0" right="25.0" top="25.0" /></padding>
+    <children>
+        <Label text="Nueva Orden de Compra" textFill="#0f172a">
+            <font><Font name="System Bold" size="18.0" /></font>
+        </Label>
+
+        <GridPane hgap="15.0" vgap="15.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="250.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="250.0" />
+            </columnConstraints>
+            <children>
+                <VBox spacing="5.0">
+                    <Label text="Proveedor *" textFill="#64748b" />
+                    <ComboBox fx:id="cmbProveedor" maxWidth="Infinity" promptText="Seleccione un proveedor" style="-fx-border-color: #e2e8f0; -fx-border-radius: 8;" />
+                </VBox>
+                <VBox spacing="5.0" GridPane.columnIndex="1">
+                    <Label text="Estado" textFill="#64748b" />
+                    <ComboBox fx:id="cmbEstado" maxWidth="Infinity" style="-fx-border-color: #e2e8f0; -fx-border-radius: 8;" />
+                </VBox>
+                <VBox spacing="5.0" GridPane.rowIndex="1">
+                    <Label text="Fecha Orden" textFill="#64748b" />
+                    <DatePicker fx:id="dpFechaOrden" maxWidth="Infinity" />
+                </VBox>
+                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Fecha Esperada" textFill="#64748b" />
+                    <DatePicker fx:id="dpFechaEsperada" maxWidth="Infinity" />
+                </VBox>
+
+                <VBox spacing="5.0" GridPane.rowIndex="2">
+                    <Label text="Fecha Recibida" textFill="#64748b" />
+                    <DatePicker fx:id="dpFechaRecibida" maxWidth="Infinity" promptText="Opcional al crear" />
+                </VBox>
+            </children>
+        </GridPane>
+
+        <Separator />
+
+        <VBox spacing="10.0">
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label text="Artículos" textFill="#0f172a"><font><Font name="System Bold" size="14.0" /></font></Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button style="-fx-background-color: #f1f5f9; -fx-text-fill: #475569; -fx-cursor: hand;" text="+ Agregar" />
+            </HBox>
+            <HBox spacing="10.0">
+                <ComboBox fx:id="cmbArticulo" promptText="Seleccione un repuesto" HBox.hgrow="ALWAYS" maxWidth="Infinity" style="-fx-border-color: #e2e8f0; -fx-border-radius: 8;" />
+                <TextField fx:id="txtArticuloCantidad" prefWidth="60.0" promptText="Cant" />
+                <TextField fx:id="txtArticuloCosto" prefWidth="100.0" promptText="Costo U." />
+                <TextField fx:id="txtTotal" editable="false" prefWidth="100.0" promptText="Total" style="-fx-background-color: #f8fafc;" />
+            </HBox>
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label text="Notas" textFill="#64748b" />
+            <TextArea fx:id="txtNotas" prefHeight="80.0" style="-fx-border-color: #e2e8f0; -fx-border-radius: 8;" />
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="15.0">
+            <Button onAction="#cancelar" style="-fx-background-color: #f1f5f9; -fx-text-fill: #475569;" text="Cancelar" />
+            <Button onAction="#crearOrden" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" text="Crear" />
+        </HBox>
+    </children>
+</VBox>

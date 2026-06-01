@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: #f1f5f9;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reparatech.reparatech.ReportesController">
+   <content>
+      <VBox spacing="25.0" style="-fx-background-color: #f1f5f9;">
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
+
+         <VBox spacing="5.0">
+            <Label style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" text="Reportes" />
+            <Label style="-fx-text-fill: #64748b;" text="Análisis general del taller" />
+         </VBox>
+
+         <!-- Tarjetas Superiores -->
+         <HBox spacing="20.0">
+            <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+               <Label style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;" text="INGRESOS TOTALES" />
+               <Label fx:id="lblIngresosTotales" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="\$0.00" />
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+               <Label style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;" text="TOTAL ÓRDENES" />
+               <Label fx:id="lblTotalOrdenes" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="0" />
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+               <Label style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;" text="ENTREGADAS" />
+               <Label fx:id="lblEntregadas" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="0" />
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+               <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+               <Label style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;" text="REPUESTOS USADOS" />
+               <Label fx:id="lblTotalRepuestos" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="0" />
+            </VBox>
+         </HBox>
+
+         <!-- Área Media: Ingresos y Órdenes -->
+         <GridPane hgap="20.0">
+            <columnConstraints>
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="60.0" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="40.0" />
+            </columnConstraints>
+            <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" GridPane.columnIndex="0">
+               <padding><Insets bottom="15" left="15" right="15" top="15" /></padding>
+               <Label style="-fx-font-weight: bold; -fx-font-size: 16px;" text="Ingresos por Mes" />
+               <BarChart fx:id="barChartIngresos" legendVisible="false" prefHeight="250.0">
+                  <xAxis><CategoryAxis side="BOTTOM" /></xAxis>
+                  <yAxis><NumberAxis side="LEFT" /></yAxis>
+               </BarChart>
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;" GridPane.columnIndex="1">
+               <padding><Insets bottom="15" left="15" right="15" top="15" /></padding>
+               <Label style="-fx-font-weight: bold; -fx-font-size: 16px;" text="Órdenes por Estado" />
+               <PieChart fx:id="pieChartEstados" prefHeight="250.0" />
+            </VBox>
+         </GridPane>
+
+         <!-- Sección Inferior: Repuestos Más Usados -->
+         <VBox style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e2e8f0;">
+            <padding><Insets bottom="20" left="20" right="20" top="20" /></padding>
+            <Label style="-fx-font-weight: bold; -fx-font-size: 16px;" text="Repuestos Más Usados" />
+            <BarChart fx:id="barChartRepuestos" legendVisible="false" prefHeight="200.0">
+               <xAxis>
+                  <!-- El eje X es el numérico (Cantidad) -->
+                  <NumberAxis side="BOTTOM" />
+               </xAxis>
+               <yAxis>
+                  <!-- El eje Y es el de categorías (Nombres) -->
+                  <CategoryAxis side="LEFT" />
+               </yAxis>
+            </BarChart>
+         </VBox>
+      </VBox>
+   </content>
+</ScrollPane>

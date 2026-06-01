@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" style="-fx-background-color: #f8fafc;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reparatech.reparatech.PagosController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+
+   <Label style="-fx-font-weight: bold; -fx-font-size: 24px;" text="Pagos" />
+
+   <HBox spacing="20.0">
+      <!-- Tarjeta Total -->
+      <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <Label style="-fx-font-size: 11px; -fx-font-weight: bold;" text="TOTAL RECAUDADO" textFill="#64748b" />
+         <Label fx:id="lblTotalRecaudado" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="\$0.00" />
+      </VBox>
+
+      <!-- Tarjeta Efectivo -->
+      <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <Label style="-fx-font-size: 11px; -fx-font-weight: bold;" text="EFECTIVO" textFill="#64748b" />
+         <Label fx:id="lblEfectivo" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="\$0.00" />
+      </VBox>
+
+      <!-- Tarjeta Tarjeta -->
+      <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #e2e8f0;" HBox.hgrow="ALWAYS">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <Label style="-fx-font-size: 11px; -fx-font-weight: bold;" text="TARJETA" textFill="#64748b" />
+         <Label fx:id="lblTarjeta" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="\$0.00" />
+      </VBox>
+   </HBox>
+
+   <TableView fx:id="tablaPagos" VBox.vgrow="ALWAYS">
+      <columns>
+         <TableColumn fx:id="colFecha" prefWidth="150.0" text="Fecha" />
+         <TableColumn fx:id="colOrden" prefWidth="100.0" text="Orden" />
+         <TableColumn fx:id="colCliente" prefWidth="200.0" text="Cliente" />
+         <TableColumn fx:id="colMetodo" prefWidth="150.0" text="Método" />
+         <TableColumn fx:id="colMonto" prefWidth="120.0" text="Monto" />
+      </columns>
+   </TableView>
+</VBox>

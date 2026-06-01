@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: #f8fafc;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.reparatech.reparatech.DetalleOrdenController">
+    <content>
+        <VBox spacing="20.0" style="-fx-background-color: #f8fafc;">
+            <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
+            <children>
+
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <children>
+                        <Button onAction="#volver" style="-fx-background-color: transparent; -fx-cursor: hand;" text="← Volver" textFill="#64748b" />
+                        <VBox HBox.hgrow="ALWAYS">
+                            <children>
+                                <HBox spacing="10.0" alignment="BOTTOM_LEFT">
+                                    <children>
+                                        <Label fx:id="lblFolio" text="ORD-000" textFill="#0f172a"><font><Font name="System Bold" size="28.0" /></font></Label>
+                                        <Label fx:id="lblEstadoBadge" style="-fx-background-color: #fef3c7; -fx-text-fill: #92400e; -fx-background-radius: 15; -fx-padding: 2 12;" text="Estado">
+                                            <font><Font name="System Bold" size="11.0" /></font>
+                                        </Label>
+                                    </children>
+                                </HBox>
+                                <Label fx:id="lblSubHeader" text="Cliente — Equipo" textFill="#64748b" />
+                            </children>
+                        </VBox>
+                        <TextField fx:id="txtNuevaNota" promptText="Nota..." prefWidth="150.0" />
+                        <ComboBox fx:id="cmbCambiarEstado" onAction="#actualizarEstadoOrden" promptText="Cambiar estado" prefWidth="150.0" />
+                        <Button text="Cambiar estado" onAction="#actualizarEstadoOrden"  />
+                    </children>
+                </HBox>
+
+                <HBox spacing="20.0">
+                    <children>
+                        <VBox spacing="20.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <GridPane hgap="15.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+                                    <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="50" /><ColumnConstraints percentWidth="50" />
+                                    </columnConstraints>
+                                    <children>
+                                        <VBox spacing="5.0">
+                                            <Label text="Cliente" textFill="#94a3b8" />
+                                            <Label fx:id="lblCliente" text="..." textFill="#1e293b"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                        </VBox>
+                                        <VBox spacing="5.0" GridPane.columnIndex="1">
+                                            <Label text="Equipo" textFill="#94a3b8" />
+                                            <Label fx:id="lblEquipo" text="..." textFill="#1e293b"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                        </VBox>
+                                    </children>
+                                </GridPane>
+
+                                <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20;">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <Label text="🛠 Servicios" textFill="#1e293b"><font><Font name="System Bold" size="14.0" /></font></Label>
+                                            <Region HBox.hgrow="ALWAYS" />
+                                            <Button onAction="#agregarServicio" text="+ Agregar" />
+                                        </HBox>
+                                        <VBox fx:id="vboxServicios" spacing="5.0" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20;">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <Label text="📦 Repuestos" textFill="#1e293b"><font><Font name="System Bold" size="14.0" /></font></Label>
+                                            <Region HBox.hgrow="ALWAYS" />
+                                            <Button onAction="#agregarRepuesto" text="+ Agregar" />
+                                        </HBox>
+                                        <VBox fx:id="vboxRepuestos" spacing="5.0" />
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20;">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <Label text="🖼 Evidencias" textFill="#1e293b"><font><Font name="System Bold" size="14.0" /></font></Label>
+                                            <Region HBox.hgrow="ALWAYS" />
+                                            <Button onAction="#subirEvidencia" text="+ Subir" />
+                                        </HBox>
+                                        <FlowPane fx:id="flowEvidencias" hgap="10.0" vgap="10.0" alignment="CENTER">
+                                            <Label text="Sin evidencias" textFill="#94a3b8" />
+                                        </FlowPane>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="20.0" prefWidth="280.0">
+                            <children>
+                                <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20;">
+                                    <Label text="💳 Pagos" textFill="#1e293b">
+                                        <font><Font name="System Bold" size="14.0" /></font>
+                                    </Label>
+
+                                    <HBox>
+                                        <Label text="Total" textFill="#64748b"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="lblTotalSidebar" text="0.00" style="-fx-font-weight: bold;"/>
+                                    </HBox>
+
+                                    <HBox>
+                                        <Label text="Pagado" textFill="#64748b"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="lblPagado" text="0.00" style="-fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                                    </HBox>
+
+                                    <HBox>
+                                        <Label text="Saldo" textFill="#64748b"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="lblSaldo" text="0.00" style="-fx-font-weight: bold; -fx-text-fill: #ef4444;"/>
+                                    </HBox>
+
+                                    <Button onAction="#registrarPago" maxWidth="Infinity" text="+ Registrar Pago"
+                                            style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;" />
+                                </VBox>
+
+                                <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20;" VBox.vgrow="ALWAYS">
+                                    <Label text="🕒 Historial" textFill="#1e293b">
+                                        <font><Font name="System Bold" size="14.0" /></font>
+                                    </Label>
+                                    <VBox fx:id="vboxHistorial" spacing="15.0" />
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>
